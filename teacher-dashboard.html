@@ -1,0 +1,16 @@
+<!-- Put this right under <header> section -->
+<div class="container">
+    <div id="notice-alert-box" style="background-color: #fef3c7; border: 1px solid #f59e0b; color: #b45309; padding: 15px; border-radius: 5px; margin-bottom: 20px; font-weight: bold;">
+        📢 Live Updates: <span id="live-notice-text">Loading Notice...</span>
+    </div>
+</div>
+
+<script>
+    // Automatically fetches notice when teacher dashboard loads
+    async function loadNotice() {
+        const res = await fetch('/api/general/get-notice');
+        const data = await res.json();
+        document.getElementById('live-notice-text').innerText = data.currentNotice;
+    }
+    window.addEventListener('DOMContentLoaded', loadNotice);
+</script>
